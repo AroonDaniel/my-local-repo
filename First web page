@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Äroon Daniel First web page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      transition: background-color 0.5s;
+    }
+    #clock, #timer {
+      font-size: 2em;
+      margin: 20px;
+    }
+    select, input, button {
+      margin: 10px;
+      padding: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Äroon Daniel First web page</h1>
+
+  <!-- Background color changer -->
+  <label for="bgColor">Change Background:</label>
+  <select id="bgColor" onchange="changeBackground()">
+    <option value="white">White</option>
+    <option value="lightblue">Light Blue</option>
+    <option value="lightgreen">Light Green</option>
+    <option value="lightyellow">Light Yellow</option>
+    <option value="lightpink">Light Pink</option>
+  </select>
+
+  <!-- Clock -->
+  <div id="clock"></div>
+
+  <!-- Reverse Timer -->
+  <div>
+    <label for="seconds">Set Countdown (seconds):</label>
+    <input type="number" id="seconds" min="1" value="10">
+    <button onclick="startTimer()">Start Timer</button>
+  </div>
+  <div id="timer"></div>
+
+  <script>
+    // Background changer
+    function changeBackground() {
+      let color = document.getElementById("bgColor").value;
+      document.body.style.backgroundColor = color;
+    }
+
+    // Clock
+    function updateClock() {
+      let now = new Date();
+      let time = now.toLocaleTimeString();
+      document.getElementById("clock").textContent = "Current Time: " + time;
+    }
+    setInterval(updateClock, 1000);
+
+    // Reverse Timer
+    let countdown;
+    function startTimer() {
+      clearInterval(countdown);
+      let timeLeft = parseInt(document.getElementById("seconds").value);
+      document.getElementById("timer").textContent = "Time Left: " + timeLeft + "s";
+
+      countdown = setInterval(function() {
+        timeLeft--;
+        document.getElementById("timer").textContent = "Time Left: " + timeLeft + "s";
+        if (timeLeft <= 0) {
+          clearInterval(countdown);
+          document.getElementById("timer").textContent = "⏰ Timer Finished!";
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
